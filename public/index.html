@@ -1,0 +1,2169 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>County Nurse Interview Panel — Registration System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        display: ['Playfair Display', 'Georgia', 'serif']
+                    },
+                    colors: {
+                        kenya: {
+                            green: '#008C51',
+                            'green-light': '#00A85E',
+                            'green-dark': '#006635',
+                            red: '#BB0000',
+                            black: '#1a1a1a',
+                            gold: '#D4A843',
+                            'gold-light': '#E8C46A',
+                            'gold-dark': '#B8922E'
+                        },
+                        county: {
+                            50: '#f0f9f4',
+                            100: '#dcf0e5',
+                            200: '#bae0cb',
+                            300: '#8fc9aa',
+                            400: '#5faa83',
+                            500: '#3d8d68',
+                            600: '#2d7053',
+                            700: '#265a44',
+                            800: '#214838',
+                            900: '#1c3b2f',
+                            950: '#0e211a'
+                        },
+                        nurse: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            200: '#bfdbfe',
+                            300: '#93c5fd',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a'
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: #f8fafc;
+            color: #1e293b;
+            overflow-x: hidden;
+        }
+        
+        .dark body {
+            background: #0a0e17;
+            color: #e2e8f0;
+        }
+        
+        .glass {
+            background: rgba(255, 255, 255, .72);
+            backdrop-filter: blur(20px) saturate(1.4);
+            -webkit-backdrop-filter: blur(20px) saturate(1.4);
+            border: 1px solid rgba(0, 140, 81, .10);
+        }
+        
+        .dark .glass {
+            background: rgba(15, 23, 42, .72);
+            border: 1px solid rgba(0, 140, 81, .08);
+        }
+        
+        .glass-strong {
+            background: rgba(255, 255, 255, .88);
+            backdrop-filter: blur(24px) saturate(1.6);
+            -webkit-backdrop-filter: blur(24px) saturate(1.6);
+            border: 1px solid rgba(0, 140, 81, .15);
+            box-shadow: 0 8px 40px rgba(0, 0, 0, .05), 0 1px 3px rgba(0, 0, 0, .03);
+        }
+        
+        .dark .glass-strong {
+            background: rgba(15, 23, 42, .85);
+            border: 1px solid rgba(0, 140, 81, .12);
+            box-shadow: 0 8px 40px rgba(0, 0, 0, .3);
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, .78);
+            backdrop-filter: blur(16px) saturate(1.3);
+            -webkit-backdrop-filter: blur(16px) saturate(1.3);
+            border: 1px solid rgba(0, 140, 81, .08);
+            transition: all .35s cubic-bezier(.4, 0, .2, 1);
+        }
+        
+        .glass-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 60px rgba(0, 140, 81, .08);
+            border-color: rgba(0, 140, 81, .18);
+        }
+        
+        .dark .glass-card {
+            background: rgba(15, 23, 42, .6);
+        }
+        
+        .dark .glass-card:hover {
+            box-shadow: 0 20px 60px rgba(0, 0, 0, .3);
+            border-color: rgba(0, 140, 81, .2);
+        }
+        
+        .hero-mesh {
+            background: radial-gradient(55% 50% at 10% 15%, rgba(0, 140, 81, .12) 0%, transparent 60%), radial-gradient(45% 45% at 90% 10%, rgba(59, 130, 246, .10) 0%, transparent 55%), radial-gradient(50% 55% at 75% 85%, rgba(0, 140, 81, .08) 0%, transparent 60%), radial-gradient(40% 40% at 25% 80%, rgba(212, 168, 67, .06) 0%, transparent 50%), linear-gradient(160deg, #f0f9f4 0%, #dbeafe 25%, #e0f2fe 50%, #f0fdf4 75%, #f5f0e0 100%);
+        }
+        
+        .dark .hero-mesh {
+            background: radial-gradient(55% 50% at 10% 15%, rgba(0, 140, 81, .18) 0%, transparent 60%), radial-gradient(45% 45% at 90% 10%, rgba(59, 130, 246, .12) 0%, transparent 55%), radial-gradient(50% 55% at 75% 85%, rgba(0, 140, 81, .14) 0%, transparent 60%), radial-gradient(40% 40% at 25% 80%, rgba(212, 168, 67, .08) 0%, transparent 50%), linear-gradient(160deg, #0a0e17 0%, #0f1a14 25%, #142118 50%, #1a1f14 75%, #1e1a10 100%);
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: .82rem 1.1rem;
+            border-radius: 1rem;
+            border: 1.5px solid rgba(0, 140, 81, .20);
+            background: rgba(255, 255, 255, .75);
+            color: #1e293b;
+            transition: all .25s ease;
+            font-size: .925rem;
+        }
+        
+        .form-input::placeholder {
+            color: #94a3b8;
+        }
+        
+        .form-input:hover {
+            border-color: rgba(0, 140, 81, .35);
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: #008C51;
+            box-shadow: 0 0 0 4px rgba(0, 140, 81, .12);
+            background: rgba(255, 255, 255, .95);
+        }
+        
+        .dark .form-input {
+            background: rgba(15, 23, 42, .55);
+            color: #f1f5f9;
+            border-color: rgba(0, 140, 81, .18);
+        }
+        
+        .dark .form-input:focus {
+            background: rgba(15, 23, 42, .8);
+            box-shadow: 0 0 0 4px rgba(0, 140, 81, .15);
+        }
+        
+        .form-input.invalid {
+            border-color: #ef4444;
+            box-shadow: 0 0 0 3px rgba(239, 68, 68, .10);
+        }
+        
+        .form-error {
+            color: #ef4444;
+            font-size: .75rem;
+            font-weight: 500;
+            min-height: 1rem;
+            padding-top: .15rem;
+            display: flex;
+            align-items: center;
+            gap: .3rem;
+        }
+        
+        .form-error::before {
+            content: '\f071';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            font-size: .65rem;
+        }
+        
+        .radio-card {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: .55rem;
+            padding: .85rem 1rem;
+            border-radius: 1rem;
+            border: 1.5px solid rgba(0, 140, 81, .18);
+            cursor: pointer;
+            background: rgba(255, 255, 255, .5);
+            transition: all .25s cubic-bezier(.4, 0, .2, 1);
+            font-weight: 500;
+            font-size: .9rem;
+            color: #64748b;
+            user-select: none;
+        }
+        
+        .radio-card:hover {
+            border-color: rgba(0, 140, 81, .35);
+            background: rgba(0, 140, 81, .04);
+            transform: translateY(-1px);
+        }
+        
+        .radio-card.selected {
+            border-color: #008C51;
+            background: rgba(0, 140, 81, .10);
+            color: #008C51;
+            box-shadow: 0 0 0 3px rgba(0, 140, 81, .08);
+        }
+        
+        .dark .radio-card {
+            background: rgba(15, 23, 42, .3);
+            color: #94a3b8;
+            border-color: rgba(0, 140, 81, .15);
+        }
+        
+        .dark .radio-card:hover {
+            background: rgba(0, 140, 81, .08);
+        }
+        
+        .dark .radio-card.selected {
+            background: rgba(0, 140, 81, .18);
+            color: #34d399;
+            border-color: #34d399;
+            box-shadow: 0 0 0 3px rgba(52, 211, 153, .12);
+        }
+        
+        .step-circle {
+            width: 2.75rem;
+            height: 2.75rem;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-weight: 700;
+            font-size: .9rem;
+            position: relative;
+            transition: all .4s cubic-bezier(.4, 0, .2, 1);
+        }
+        
+        .step-circle.active {
+            background: linear-gradient(135deg, #008C51, #00A85E);
+            color: #fff;
+            box-shadow: 0 4px 16px rgba(0, 140, 81, .3);
+        }
+        
+        .step-circle.done {
+            background: #008C51;
+            color: #fff;
+        }
+        
+        .step-circle.pending {
+            background: rgba(148, 163, 184, .15);
+            color: #94a3b8;
+        }
+        
+        .step-line {
+            flex: 1;
+            height: 2.5px;
+            border-radius: 999px;
+            margin: 0 .5rem;
+            transition: all .4s ease;
+        }
+        
+        .step-line.done {
+            background: linear-gradient(to right, #008C51, #00A85E);
+        }
+        
+        .step-line.pending {
+            background: rgba(148, 163, 184, .15);
+        }
+        
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: .35rem;
+            padding: .25rem .85rem;
+            border-radius: 999px;
+            font-size: .75rem;
+            font-weight: 600;
+        }
+        
+        .badge-pending {
+            background: rgba(251, 191, 36, .15);
+            color: #b45309;
+        }
+        
+        .dark .badge-pending {
+            background: rgba(251, 191, 36, .08);
+            color: #fbbf24;
+        }
+        
+        .badge-approved {
+            background: rgba(0, 140, 81, .12);
+            color: #065f46;
+        }
+        
+        .dark .badge-approved {
+            background: rgba(0, 140, 81, .1);
+            color: #34d399;
+        }
+        
+        .badge-rejected {
+            background: rgba(239, 68, 68, .12);
+            color: #991b1b;
+        }
+        
+        .dark .badge-rejected {
+            background: rgba(239, 68, 68, .08);
+            color: #fca5a5;
+        }
+        
+        .badge-active {
+            background: rgba(0, 140, 81, .15);
+            color: #008C51;
+        }
+        
+        .dark .badge-active {
+            background: rgba(52, 211, 153, .12);
+            color: #34d399;
+        }
+        
+        .badge-interview {
+            background: rgba(59, 130, 246, .12);
+            color: #1d4ed8;
+        }
+        
+        .dark .badge-interview {
+            background: rgba(59, 130, 246, .08);
+            color: #60a5fa;
+        }
+        
+        .badge-shortlisted {
+            background: rgba(139, 92, 246, .12);
+            color: #6d28d9;
+        }
+        
+        .dark .badge-shortlisted {
+            background: rgba(139, 92, 246, .08);
+            color: #a78bfa;
+        }
+        
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: .6rem;
+            background: linear-gradient(135deg, #008C51, #00A85E);
+            color: #fff;
+            font-weight: 600;
+            padding: .85rem 2rem;
+            border-radius: 1rem;
+            transition: all .3s cubic-bezier(.4, 0, .2, 1);
+            border: none;
+            cursor: pointer;
+            font-size: .925rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .08));
+            opacity: 0;
+            transition: opacity .3s;
+        }
+        
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 28px rgba(0, 140, 81, .28);
+        }
+        
+        .btn-primary:hover:not(:disabled)::before {
+            opacity: 1;
+        }
+        
+        .btn-primary:active:not(:disabled) {
+            transform: translateY(0);
+        }
+        
+        .btn-primary:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+        
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: .5rem;
+            background: transparent;
+            color: #475569;
+            font-weight: 600;
+            padding: .85rem 2rem;
+            border-radius: 1rem;
+            border: 1.5px solid rgba(0, 140, 81, .25);
+            transition: all .3s ease;
+            cursor: pointer;
+            font-size: .925rem;
+        }
+        
+        .btn-outline:hover {
+            background: rgba(0, 140, 81, .06);
+            border-color: #008C51;
+            color: #008C51;
+            transform: translateY(-1px);
+        }
+        
+        .dark .btn-outline {
+            color: #94a3b8;
+            border-color: rgba(0, 140, 81, .2);
+        }
+        
+        .dark .btn-outline:hover {
+            background: rgba(0, 140, 81, .1);
+            color: #34d399;
+            border-color: #34d399;
+        }
+        
+        .btn-ghost {
+            display: inline-flex;
+            align-items: center;
+            gap: .4rem;
+            background: transparent;
+            color: #64748b;
+            font-weight: 500;
+            padding: .7rem 1.2rem;
+            border-radius: .85rem;
+            transition: all .25s ease;
+            cursor: pointer;
+            border: none;
+            font-size: .875rem;
+        }
+        
+        .btn-ghost:hover {
+            background: rgba(0, 140, 81, .06);
+            color: #008C51;
+        }
+        
+        .dark .btn-ghost:hover {
+            background: rgba(0, 140, 81, .08);
+            color: #34d399;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        @keyframes float {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+        
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes pulseGlow {
+            0%,
+            100% {
+                box-shadow: 0 0 20px rgba(0, 140, 81, .15);
+            }
+            50% {
+                box-shadow: 0 0 40px rgba(0, 140, 81, .25);
+            }
+        }
+        
+        .anim-fade-up {
+            animation: fadeInUp .6s ease forwards;
+        }
+        
+        .anim-fade-scale {
+            animation: fadeInScale .5s ease forwards;
+        }
+        
+        .anim-float {
+            animation: float 4s ease-in-out infinite;
+        }
+        
+        .anim-pulse-glow {
+            animation: pulseGlow 2.5s ease-in-out infinite;
+        }
+        
+        .stagger>* {
+            opacity: 0;
+            animation: fadeInUp .5s ease forwards;
+        }
+        
+        .stagger>*:nth-child(1) {
+            animation-delay: .05s;
+        }
+        
+        .stagger>*:nth-child(2) {
+            animation-delay: .1s;
+        }
+        
+        .stagger>*:nth-child(3) {
+            animation-delay: .15s;
+        }
+        
+        .stagger>*:nth-child(4) {
+            animation-delay: .2s;
+        }
+        
+        .stagger>*:nth-child(5) {
+            animation-delay: .25s;
+        }
+        
+        .stagger>*:nth-child(6) {
+            animation-delay: .3s;
+        }
+        
+         ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+         ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        
+         ::-webkit-scrollbar-thumb {
+            background: rgba(0, 140, 81, .2);
+            border-radius: 999px;
+        }
+        
+         ::-webkit-scrollbar-thumb:hover {
+            background: rgba(0, 140, 81, .35);
+        }
+        
+        .admin-table th {
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: .7rem;
+            letter-spacing: .06em;
+            color: #64748b;
+            padding: 1rem 1.25rem;
+            background: rgba(0, 140, 81, .04);
+            border-bottom: 1px solid rgba(0, 140, 81, .08);
+        }
+        
+        .dark .admin-table th {
+            color: #94a3b8;
+            background: rgba(0, 140, 81, .04);
+            border-color: rgba(0, 140, 81, .05);
+        }
+        
+        .admin-table td {
+            padding: .9rem 1.25rem;
+            border-bottom: 1px solid rgba(0, 140, 81, .04);
+            font-size: .875rem;
+        }
+        
+        .admin-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .admin-table tr {
+            transition: all .2s;
+        }
+        
+        .admin-table tbody tr:hover {
+            background: rgba(0, 140, 81, .03);
+        }
+        
+        .dark .admin-table tbody tr:hover {
+            background: rgba(0, 140, 81, .04);
+        }
+        
+        #toastWrap {
+            position: fixed;
+            top: 1.25rem;
+            right: 1.25rem;
+            z-index: 9999;
+            width: 22rem;
+            display: flex;
+            flex-direction: column;
+            gap: .75rem;
+            pointer-events: none;
+        }
+        
+        #toastWrap>* {
+            pointer-events: auto;
+        }
+        
+        .toast-el {
+            animation: slideInRight .35s ease;
+        }
+        
+        [data-page] {
+            animation: fadeInUp .45s ease;
+        }
+        
+        .modal-overlay {
+            background: rgba(0, 0, 0, .5);
+            backdrop-filter: blur(8px);
+        }
+        
+        @media (max-width: 640px) {
+            .step-circle {
+                width: 2.2rem;
+                height: 2.2rem;
+                font-size: .8rem;
+            }
+            .btn-primary,
+            .btn-outline {
+                padding: .75rem 1.25rem;
+                font-size: .85rem;
+            }
+        }
+        
+        .theme-toggle {
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            transition: all .3s;
+            cursor: pointer;
+            background: rgba(148, 163, 184, .08);
+        }
+        
+        .theme-toggle:hover {
+            background: rgba(0, 140, 81, .1);
+            transform: rotate(15deg);
+        }
+        
+        .slot-card {
+            transition: all .25s cubic-bezier(.4, 0, .2, 1);
+            cursor: pointer;
+        }
+        
+        .slot-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, .06);
+        }
+        
+        .slot-card.selected {
+            border-color: #008C51 !important;
+            background: rgba(0, 140, 81, .06) !important;
+            box-shadow: 0 0 0 3px rgba(0, 140, 81, .1) !important;
+        }
+        
+        .dark .slot-card.selected {
+            border-color: #34d399 !important;
+            background: rgba(52, 211, 153, .08) !important;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen antialiased">
+
+    <!-- ADMIN LOGIN MODAL -->
+    <div id="adminLoginModal" class="fixed inset-0 z-[80] hidden">
+        <div class="absolute inset-0 modal-overlay"></div>
+        <div class="relative min-h-full grid place-items-center p-4">
+            <div class="glass-strong rounded-3xl w-full max-w-md p-8 shadow-2xl anim-fade-scale">
+                <div class="text-center mb-7">
+                    <div class="w-20 h-20 mx-auto bg-gradient-to-br from-kenya-green to-kenya-green-light rounded-2xl grid place-items-center mb-4 shadow-lg anim-float" style="animation-duration:5s">
+                        <i class="fa-solid fa-user-nurse text-3xl text-white"></i>
+                    </div>
+                    <h2 class="font-display text-2xl font-extrabold text-kenya-green dark:text-kenya-gold-light">Interview Panel Access</h2>
+                    <p class="text-sm text-slate-400 mt-1.5 font-medium">County Health Services Board</p>
+                </div>
+                <div class="space-y-4">
+                    <div><label class="text-sm font-medium text-slate-600 dark:text-slate-300">Username</label><input id="adminLoginUser" class="form-input mt-1" placeholder="Enter panel username" /></div>
+                    <div><label class="text-sm font-medium text-slate-600 dark:text-slate-300">Password</label><input id="adminLoginPass" type="password" class="form-input mt-1" placeholder="••••••••" /></div>
+                    <p id="adminLoginError" class="form-error justify-center"></p>
+                    <button id="adminLoginBtn" class="btn-primary w-full text-base py-3.5"><i class="fa-solid fa-lock-open"></i> Sign In</button>
+                    <button type="button" id="adminLoginCancel" class="btn-ghost w-full justify-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-300"><i class="fa-solid fa-xmark mr-1.5"></i> Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOP NAV -->
+    <header class="fixed top-0 inset-x-0 z-50 px-3 sm:px-5 pt-3">
+        <nav class="glass mx-auto max-w-7xl rounded-2xl flex items-center justify-between h-16 px-4 sm:px-6 shadow-sm">
+            <a href="#" data-nav="landing" class="flex items-center gap-2.5 group">
+                <span class="w-10 h-10 bg-gradient-to-br from-kenya-green to-kenya-green-light rounded-xl grid place-items-center text-white shadow-md group-hover:shadow-lg transition-all group-hover:scale-105"><i class="fa-solid fa-user-nurse text-sm"></i></span>
+                <span class="font-display font-extrabold text-lg tracking-tight"><span class="text-kenya-green dark:text-kenya-gold-light">Nurse</span> <span class="text-slate-700 dark:text-slate-300 font-semibold font-sans">County</span></span>
+            </a>
+            <div class="hidden md:flex items-center gap-5">
+                <a href="#" data-nav="dashboard" class="btn-ghost text-sm font-medium rounded-xl"><i class="fa-solid fa-id-card mr-1.5"></i>My Portal</a>
+                <a href="#" data-nav="admin" class="btn-ghost text-sm font-medium rounded-xl"><i class="fa-solid fa-shield-halved mr-1.5"></i>Interview Panel</a>
+                <button data-nav="apply" class="btn-primary text-sm px-5 py-2.5 shadow-md"><i class="fa-solid fa-pen-to-square"></i> Register</button>
+                <span class="theme-toggle" id="darkModeToggle" title="Toggle theme"><i class="fa-regular fa-moon" id="darkIcon"></i></span>
+            </div>
+        </nav>
+    </header>
+
+    <main id="app">
+
+        <!-- LANDING -->
+        <section data-page="landing">
+            <div class="hero-mesh pt-28 pb-28 md:pt-40 md:pb-36 relative overflow-hidden">
+                <div class="absolute top-20 left-10 w-72 h-72 rounded-full bg-kenya-green/5 blur-3xl anim-float" style="animation-delay:-2s"></div>
+                <div class="absolute bottom-20 right-10 w-96 h-96 rounded-full bg-nurse-400/5 blur-3xl anim-float" style="animation-delay:-1s"></div>
+                <div class="mx-auto max-w-7xl px-4 sm:px-6 text-center relative z-10">
+                    <div class="inline-flex items-center gap-2.5 bg-white/70 dark:bg-county-800/60 backdrop-blur-sm rounded-full px-4 py-2 mb-7 border border-kenya-green/10 shadow-sm">
+                        <span class="flex gap-0.5"><span class="w-2 h-2 rounded-full bg-black"></span><span class="w-2 h-2 rounded-full bg-kenya-red"></span><span class="w-2 h-2 rounded-full bg-kenya-green"></span></span>
+                        <span class="text-sm font-medium text-slate-600 dark:text-slate-300">Republic of Kenya · County Health Services Board</span>
+                    </div>
+                    <h1 class="font-display text-4xl sm:text-5xl lg:text-7xl font-extrabold text-county-900 dark:text-white leading-[1.1] tracking-tight">Nurse Interview<br/><span class="bg-gradient-to-r from-kenya-green to-kenya-green-light bg-clip-text text-transparent">Registration Portal</span></h1>
+                    <p class="mt-6 text-lg sm:text-xl text-slate-600 dark:text-slate-300/90 max-w-2xl mx-auto font-light leading-relaxed">Apply for county nursing positions. Submit your credentials with your <strong class="font-semibold">NCK License Number</strong>, pay <strong class="font-semibold text-kenya-green dark:text-kenya-gold-light">KES 500</strong> verification
+                        fee, and get shortlisted by the County Interview Panel Board.</p>
+                    <div class="flex flex-wrap justify-center gap-4 mt-10">
+                        <button data-nav="apply" class="btn-primary text-base px-8 py-3.5 shadow-xl anim-pulse-glow"><i class="fa-solid fa-pen-to-square"></i> Register Now</button>
+                        <button data-nav="dashboard" class="btn-outline text-base px-8 py-3.5"><i class="fa-solid fa-right-to-bracket"></i> My Portal</button>
+                    </div>
+                </div>
+                <!-- Steps -->
+                <div class="mx-auto max-w-7xl px-4 sm:px-6 mt-16 relative z-10">
+                    <div class="grid md:grid-cols-3 gap-5 max-w-4xl mx-auto stagger">
+                        <div class="glass-card rounded-2xl p-6 text-center">
+                            <div class="w-14 h-14 mx-auto bg-gradient-to-br from-kenya-green/15 to-kenya-green/5 rounded-2xl grid place-items-center mb-4 shadow-sm"><i class="fa-solid fa-file-pen text-xl text-kenya-green"></i></div>
+                            <h3 class="font-display font-bold text-lg text-county-800 dark:text-white">1. Submit Credentials</h3>
+                            <p class="text-sm text-slate-500 mt-1.5 leading-relaxed">Personal info, NCK license & nursing specialization</p>
+                            <span class="inline-block mt-3 text-xs font-semibold text-kenya-green/60">Step one</span>
+                        </div>
+                        <div class="glass-card rounded-2xl p-6 text-center">
+                            <div class="w-14 h-14 mx-auto bg-gradient-to-br from-nurse-400/15 to-nurse-400/5 rounded-2xl grid place-items-center mb-4 shadow-sm"><i class="fa-solid fa-calendar-check text-xl text-nurse-500"></i></div>
+                            <h3 class="font-display font-bold text-lg text-county-800 dark:text-white">2. Pick Slot & Pay</h3>
+                            <p class="text-sm text-slate-500 mt-1.5 leading-relaxed">Choose interview date & pay KES 500 fee</p>
+                            <span class="inline-block mt-3 text-xs font-semibold text-nurse-500/60">Step two</span>
+                        </div>
+                        <div class="glass-card rounded-2xl p-6 text-center">
+                            <div class="w-14 h-14 mx-auto bg-gradient-to-br from-kenya-green/15 to-kenya-green/5 rounded-2xl grid place-items-center mb-4 shadow-sm"><i class="fa-solid fa-check-to-slot text-xl text-kenya-green"></i></div>
+                            <h3 class="font-display font-bold text-lg text-county-800 dark:text-white">3. Panel Shortlists</h3>
+                            <p class="text-sm text-slate-500 mt-1.5 leading-relaxed">County panel reviews & shortlists candidates</p>
+                            <span class="inline-block mt-3 text-xs font-semibold text-kenya-green/60">Step three</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- REGISTRATION FORM -->
+        <section data-page="apply" hidden class="min-h-screen pt-28 pb-20 px-4 sm:px-6">
+            <div class="mx-auto max-w-3xl">
+                <div class="text-center mb-8 anim-fade-up">
+                    <div class="w-16 h-16 mx-auto bg-gradient-to-br from-kenya-green to-kenya-green-light rounded-2xl grid place-items-center mb-4 shadow-lg"><i class="fa-solid fa-user-nurse text-2xl text-white"></i></div>
+                    <h1 class="font-display text-3xl md:text-4xl font-extrabold text-county-900 dark:text-white">Nurse Interview Registration</h1>
+                    <p class="text-slate-500 mt-2 font-medium">Complete all steps to submit your application</p>
+                </div>
+                <div class="flex items-center justify-between mb-10 max-w-xl mx-auto" id="stepper"></div>
+
+                <form id="regForm" novalidate class="glass-strong rounded-3xl p-6 sm:p-10 shadow-xl anim-fade-scale">
+
+                    <!-- STEP 1: Personal -->
+                    <div data-step="1">
+                        <div class="flex items-center gap-3 mb-7">
+                            <div class="w-10 h-10 bg-kenya-green/10 rounded-xl grid place-items-center"><i class="fa-solid fa-user text-kenya-green"></i></div>
+                            <div>
+                                <h3 class="font-display font-bold text-xl text-county-800 dark:text-white">Personal Information</h3>
+                                <p class="text-xs text-slate-400">Step 1 of 3</p>
+                            </div>
+                        </div>
+                        <div class="grid sm:grid-cols-2 gap-5">
+                            <div class="sm:col-span-2"><label class="text-sm font-medium text-slate-600 dark:text-slate-300">Full Name <span class="text-kenya-red">*</span></label><input name="fullName" class="form-input mt-1" placeholder="e.g. Grace Muthoni Njoroge" />
+                                <p class="form-error"></p>
+                            </div>
+                            <div><label class="text-sm font-medium text-slate-600 dark:text-slate-300">National ID <span class="text-kenya-red">*</span></label><input name="nationalId" class="form-input mt-1" placeholder="12345678" />
+                                <p class="form-error"></p>
+                            </div>
+                            <div><label class="text-sm font-medium text-slate-600 dark:text-slate-300">Phone Number <span class="text-kenya-red">*</span></label><input name="phone" class="form-input mt-1" placeholder="0712 345 678" />
+                                <p class="form-error"></p>
+                            </div>
+                            <div><label class="text-sm font-medium text-slate-600 dark:text-slate-300">Email <span class="text-kenya-red">*</span></label><input name="email" type="email" class="form-input mt-1" placeholder="grace@example.com" />
+                                <p class="form-error"></p>
+                            </div>
+                            <div><label class="text-sm font-medium text-slate-600 dark:text-slate-300">Date of Birth <span class="text-kenya-red">*</span></label><input name="dob" type="date" class="form-input mt-1" />
+                                <p class="form-error"></p>
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="text-sm font-medium text-slate-600 dark:text-slate-300">Gender <span class="text-kenya-red">*</span></label>
+                                <div class="grid grid-cols-3 gap-3 mt-1" id="genderGroup">
+                                    <label class="radio-card"><input type="radio" name="gender" value="Female" class="sr-only" /><i class="fa-solid fa-venus"></i> Female</label>
+                                    <label class="radio-card"><input type="radio" name="gender" value="Male" class="sr-only" /><i class="fa-solid fa-mars"></i> Male</label>
+                                    <label class="radio-card"><input type="radio" name="gender" value="Other" class="sr-only" /><i class="fa-solid fa-genderless"></i> Other</label>
+                                </div>
+                                <p class="form-error"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- STEP 2: Nursing Credentials + Slot -->
+                    <div data-step="2" hidden>
+                        <div class="flex items-center gap-3 mb-7">
+                            <div class="w-10 h-10 bg-kenya-green/10 rounded-xl grid place-items-center"><i class="fa-solid fa-briefcase text-kenya-green"></i></div>
+                            <div>
+                                <h3 class="font-display font-bold text-xl text-county-800 dark:text-white">Nursing Credentials & Interview Slot</h3>
+                                <p class="text-xs text-slate-400">Step 2 of 3</p>
+                            </div>
+                        </div>
+                        <div class="grid sm:grid-cols-2 gap-5">
+                            <div class="sm:col-span-2">
+                                <label class="text-sm font-medium text-slate-600 dark:text-slate-300">
+                                    <i class="fa-solid fa-id-card text-kenya-green mr-1"></i>
+                                    Nursing Council of Kenya (NCK) License Number <span class="text-kenya-red">*</span>
+                                </label>
+                                <div class="relative mt-1">
+                                    <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-kenya-green dark:text-kenya-gold-light bg-kenya-green/5 dark:bg-kenya-gold/5 px-2 py-1 rounded-lg">NCK/</span>
+                                    <input name="nckNumber" class="form-input !pl-[4.8rem]" placeholder="RN/12345" />
+                                </div>
+                                <p class="text-xs text-slate-400 mt-1">Format: NCK/RN/12345 or NCK/EN/12345</p>
+                                <p class="form-error"></p>
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="text-sm font-medium text-slate-600 dark:text-slate-300">Nursing Cadre <span class="text-kenya-red">*</span></label>
+                                <div class="grid grid-cols-3 gap-3 mt-1" id="qualGroup">
+                                    <label class="radio-card"><input type="radio" name="qualification" value="Certificate" class="sr-only" /><i class="fa-solid fa-award"></i> Certificate</label>
+                                    <label class="radio-card"><input type="radio" name="qualification" value="Diploma" class="sr-only" /><i class="fa-solid fa-certificate"></i> Diploma</label>
+                                    <label class="radio-card"><input type="radio" name="qualification" value="Degree" class="sr-only" /><i class="fa-solid fa-graduation-cap"></i> Degree</label>
+                                </div>
+                                <p class="form-error"></p>
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="text-sm font-medium text-slate-600 dark:text-slate-300">Specialization <span class="text-kenya-red">*</span></label>
+                                <select name="specialization" class="form-input mt-1">
+                                    <option value="">Select specialization</option>
+                                    <option>Kenya Registered Community Health Nursing</option>
+                                    <option>Kenya Registered Psychiatric Nursing</option>
+                                    <option>Kenya Registered Anaesthetic Nursing</option>
+                                    <option>Kenya Registered Peri-operative Nursing</option>
+                                    <option>Kenya Registered Ophthalmology Nursing</option>
+                                    <option>Kenya Registered Paediatric Nursing</option>
+                                    <option>Kenya Registered Critical Care Nursing</option>
+                                    <option>Kenya Registered Accident & Emergency Nursing</option>
+                                    <option>Kenya Registered Neonatal Nursing</option>
+                                    <option>Kenya Registered Midwifery</option>
+                                    <option>BSc. Nursing</option>
+                                    <option>Other</option>
+                                </select>
+                                <p class="form-error"></p>
+                            </div>
+                            <div><label class="text-sm font-medium text-slate-600 dark:text-slate-300">Experience (years)</label><input name="experience" type="number" class="form-input mt-1" placeholder="e.g. 5" min="0" />
+                                <p class="form-error"></p>
+                            </div>
+                            <div><label class="text-sm font-medium text-slate-600 dark:text-slate-300">County <span class="text-kenya-red">*</span></label>
+                                <select name="county" class="form-input mt-1">
+                                    <option value="">Select county</option>
+                                    <option>Nairobi</option><option>Kiambu</option><option>Machakos</option><option>Kajiado</option>
+                                    <option>Murang'a</option><option>Nakuru</option><option>Kisumu</option><option>Mombasa</option>
+                                    <option>Uasin Gishu</option><option>Meru</option><option>Nyeri</option><option>Kitui</option>
+                                    <option>Makueni</option><option>Kakamega</option><option>Kilifi</option><option>Other</option>
+                                </select>
+                                <p class="form-error"></p>
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="text-sm font-medium text-slate-600 dark:text-slate-300">Employment Status <span class="text-kenya-red">*</span></label>
+                                <div class="grid grid-cols-3 gap-3 mt-1" id="empStatusGroup">
+                                    <label class="radio-card"><input type="radio" name="empStatus" value="Employed" class="sr-only" /><i class="fa-solid fa-briefcase"></i> Employed</label>
+                                    <label class="radio-card"><input type="radio" name="empStatus" value="Unemployed" class="sr-only" /><i class="fa-solid fa-clock"></i> Unemployed</label>
+                                    <label class="radio-card"><input type="radio" name="empStatus" value="Student" class="sr-only" /><i class="fa-solid fa-book"></i> Intern/Student</label>
+                                </div>
+                                <p class="form-error"></p>
+                            </div>
+                            <div class="sm:col-span-2 mt-2">
+                                <label class="text-sm font-medium text-slate-600 dark:text-slate-300">Preferred Interview Slot <span class="text-kenya-red">*</span></label>
+                                <p class="text-xs text-slate-400 mb-3">Select your preferred date & time</p>
+                                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-2.5" id="slotGrid"></div>
+                                <input type="hidden" name="interviewSlot" />
+                                <p class="form-error"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- STEP 3: Review & KES 500 Fee -->
+                    <div data-step="3" hidden>
+                        <div class="flex items-center gap-3 mb-7">
+                            <div class="w-10 h-10 bg-kenya-green/10 rounded-xl grid place-items-center"><i class="fa-solid fa-file-invoice text-kenya-green"></i></div>
+                            <div>
+                                <h3 class="font-display font-bold text-xl text-county-800 dark:text-white">Review & Verification Fee</h3>
+                                <p class="text-xs text-slate-400">Step 3 of 3 — Final step</p>
+                            </div>
+                        </div>
+                        <div id="reviewBox" class="space-y-0 mb-6 bg-slate-50/50 dark:bg-county-800/40 rounded-2xl p-5 border border-kenya-green/5"></div>
+
+                        <!-- Fee card KES 500 -->
+                        <div class="bg-gradient-to-br from-kenya-green/5 to-nurse-400/5 rounded-2xl p-5 border border-kenya-green/10 dark:border-nurse-400/10 mb-5">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm font-medium text-slate-500 dark:text-slate-400">Interview Verification Fee</p>
+                                    <p class="font-display text-3xl font-bold text-kenya-green dark:text-kenya-gold-light mt-1">KES 500</p>
+                                    <p class="text-xs text-slate-400 mt-1">One-time fee via M-Pesa STK push</p>
+                                </div>
+                                <div class="w-16 h-16 bg-gradient-to-br from-kenya-gold/20 to-kenya-gold/5 rounded-2xl grid place-items-center shadow-sm"><i class="fa-brands fa-amazon-pay text-2xl text-kenya-gold"></i></div>
+                            </div>
+                        </div>
+
+                        <div class="bg-nurse-400/5 rounded-2xl p-4 border border-nurse-400/10 mb-4">
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-calendar-check text-nurse-500 text-lg"></i>
+                                <div>
+                                    <p class="text-xs text-slate-400 font-medium">Selected Interview Slot</p>
+                                    <p class="font-semibold text-sm text-county-800 dark:text-white" id="reviewSlotDisplay">Not selected</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <label class="flex items-start gap-3 mt-4 text-sm text-slate-600 dark:text-slate-300 cursor-pointer group">
+                            <input type="checkbox" name="terms" class="mt-0.5 w-5 h-5 rounded accent-kenya-green border-kenya-green/30 group-hover:border-kenya-green transition" />
+                            <span>I confirm all details are correct and agree to the terms.</span>
+                        </label>
+                        <p class="form-error" data-for="terms"></p>
+                    </div>
+
+                    <!-- Navigation buttons -->
+                    <div class="flex items-center justify-between mt-10 pt-6 border-t border-kenya-green/10 dark:border-kenya-green/5">
+                        <button type="button" id="prevBtn" class="btn-outline" hidden><i class="fa-solid fa-arrow-left"></i> Back</button>
+                        <span class="flex-1"></span>
+                        <button type="button" id="nextBtn" class="btn-primary">Continue <i class="fa-solid fa-arrow-right"></i></button>
+                        <button type="submit" id="submitBtn" class="btn-primary" hidden>Submit for Review <i class="fa-solid fa-paper-plane"></i></button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- DASHBOARD -->
+        <section data-page="dashboard" hidden class="min-h-screen pt-24 pb-16 px-4 sm:px-6">
+            <div class="mx-auto max-w-6xl">
+                <div class="hero-mesh rounded-3xl p-8 mb-8 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-kenya-green/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3"></div>
+                    <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                        <div>
+                            <p class="text-kenya-green dark:text-kenya-gold-light/80 text-sm font-medium flex items-center gap-1.5"><i class="fa-solid fa-user-nurse"></i> Nurse Interview Portal</p>
+                            <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-county-900 dark:text-white mt-1" id="dashName">Welcome</h1>
+                            <p class="text-xs text-slate-400 mt-1" id="dashNckDisplay"></p>
+                        </div>
+                        <div class="glass-strong rounded-2xl p-5 min-w-[200px] shadow-md">
+                            <p class="text-kenya-green dark:text-kenya-gold-light/80 text-xs font-semibold uppercase tracking-wider">Application Status</p>
+                            <p class="font-display text-lg font-extrabold text-county-800 dark:text-white mt-1" id="dashStatus">Pending</p>
+                            <button id="dashPayBtn" class="mt-3 w-full btn-primary text-sm px-4 py-2.5 shadow-md">Pay KES 500 Now</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid lg:grid-cols-2 gap-6">
+                    <div class="glass-strong rounded-2xl p-6 shadow-md">
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="w-9 h-9 bg-kenya-green/10 rounded-xl grid place-items-center"><i class="fa-solid fa-timeline text-kenya-green text-sm"></i></div>
+                            <h3 class="font-display font-bold text-lg text-county-800 dark:text-white">Application Timeline</h3>
+                        </div>
+                        <div id="statusTracker" class="space-y-1"></div>
+                    </div>
+                    <div class="glass-strong rounded-2xl p-6 shadow-md">
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="w-9 h-9 bg-nurse-400/10 rounded-xl grid place-items-center"><i class="fa-solid fa-calendar text-nurse-500 text-sm"></i></div>
+                            <h3 class="font-display font-bold text-lg text-county-800 dark:text-white">Interview Details</h3>
+                        </div>
+                        <div id="interviewDetails" class="space-y-2"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ADMIN / INTERVIEW PANEL -->
+        <section data-page="admin" hidden class="min-h-screen pt-24 pb-16 px-4 sm:px-6">
+            <div class="mx-auto max-w-7xl">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+                    <div>
+                        <div class="flex items-center gap-3 mb-1">
+                            <div class="w-10 h-10 bg-gradient-to-br from-kenya-green to-kenya-green-light rounded-xl grid place-items-center shadow-md"><i class="fa-solid fa-users-between-lines text-white text-sm"></i></div>
+                            <h1 class="font-display text-3xl font-extrabold text-county-900 dark:text-white">County Interview Panel</h1>
+                        </div>
+                        <p class="text-sm text-slate-500 ml-[3.25rem]">Review & shortlist nurse candidates</p>
+                    </div>
+                    <button id="seedBtn" class="btn-outline text-sm"><i class="fa-solid fa-database"></i> Load Sample Data</button>
+                </div>
+                <!-- Stats -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                    <div class="glass-strong rounded-xl p-4 text-center">
+                        <p class="text-2xl font-extrabold text-county-800 dark:text-white" id="statTotal">0</p>
+                        <p class="text-xs text-slate-400 font-medium mt-1">Total Applicants</p>
+                    </div>
+                    <div class="glass-strong rounded-xl p-4 text-center">
+                        <p class="text-2xl font-extrabold text-amber-500" id="statPending">0</p>
+                        <p class="text-xs text-slate-400 font-medium mt-1">Pending Review</p>
+                    </div>
+                    <div class="glass-strong rounded-xl p-4 text-center">
+                        <p class="text-2xl font-extrabold text-nurse-500" id="statShortlisted">0</p>
+                        <p class="text-xs text-slate-400 font-medium mt-1">Shortlisted</p>
+                    </div>
+                    <div class="glass-strong rounded-xl p-4 text-center">
+                        <p class="text-2xl font-extrabold text-kenya-green" id="statInterviewed">0</p>
+                        <p class="text-xs text-slate-400 font-medium mt-1">Interviewed</p>
+                    </div>
+                </div>
+                <!-- Table -->
+                <div class="glass-strong rounded-2xl overflow-hidden shadow-md">
+                    <div class="overflow-x-auto">
+                        <table class="admin-table w-full">
+                            <thead>
+                                <tr>
+                                    <th>Applicant</th>
+                                    <th>ID No.</th>
+                                    <th>NCK License</th>
+                                    <th>County</th>
+                                    <th>Qualification</th>
+                                    <th>Specialization</th>
+                                    <th>Interview Slot</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- PAYMENT MODAL (KES 500) -->
+    <div id="paymentModal" class="fixed inset-0 z-[60] hidden">
+        <div class="absolute inset-0 modal-overlay" id="paymentModalBackdrop"></div>
+        <div class="relative min-h-full grid place-items-center p-4">
+            <div class="glass-strong rounded-3xl w-full max-w-md p-7 shadow-2xl anim-fade-scale">
+                <div class="flex items-center justify-between mb-6">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-10 h-10 bg-gradient-to-br from-kenya-gold/20 to-kenya-gold/5 rounded-xl grid place-items-center"><i class="fa-brands fa-amazon-pay text-lg text-kenya-gold"></i></div>
+                        <h3 class="font-display font-bold text-xl text-county-800 dark:text-white">Pay Verification Fee</h3>
+                    </div>
+                    <button id="paymentModalCloseBtn" class="w-9 h-9 rounded-xl grid place-items-center text-slate-400 hover:bg-slate-100 dark:hover:bg-white/5 transition"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div id="paymentInput">
+                    <div class="bg-gradient-to-br from-kenya-green/5 to-nurse-400/5 rounded-2xl p-5 mb-5 text-center border border-kenya-green/10 dark:border-nurse-400/10">
+                        <p class="text-xs text-slate-400 uppercase tracking-wider font-semibold mb-1">Amount to Pay</p>
+                        <span class="font-display font-extrabold text-4xl text-kenya-green dark:text-kenya-gold-light">KES 500</span>
+                        <p class="text-xs text-slate-500 mt-2">Interview verification fee (one-time)</p>
+                    </div>
+                    <label class="text-sm font-medium text-slate-600 dark:text-slate-300">M-Pesa Phone Number</label>
+                    <div class="relative mt-1.5">
+                        <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 font-semibold text-sm bg-slate-100 dark:bg-county-700/50 pr-3 border-r border-slate-200 dark:border-county-600">+254</span>
+                        <input id="paymentPhone" class="form-input !pl-[4.2rem]" placeholder="712 345 678" />
+                    </div>
+                    <p id="paymentError" class="form-error mt-1"></p>
+                    <button id="paymentStart" class="btn-primary w-full mt-5 py-3.5 text-base"><i class="fa-solid fa-arrow-up-from-bracket"></i> Pay with M-Pesa</button>
+                    <p class="text-center text-xs text-slate-400 mt-3"><i class="fa-solid fa-lock mr-1"></i> Secured via Safaricom Daraja API</p>
+                </div>
+                <div id="paymentProcessing" hidden class="text-center py-8">
+                    <div class="w-24 h-24 mx-auto rounded-full grid place-items-center text-4xl mb-6 bg-gradient-to-br from-kenya-green/10 to-kenya-green/5 border border-kenya-green/10 anim-pulse-glow"><i class="fa-solid fa-phone text-kenya-green"></i></div>
+                    <h4 class="font-display font-bold text-xl text-county-800 dark:text-white">STK Push Sent</h4>
+                    <p class="text-sm text-slate-500 mt-2 max-w-xs mx-auto">Check your phone for the M-Pesa prompt and enter your PIN to authorize KES 500.</p>
+                    <div class="mt-6 inline-flex items-center gap-2 text-sm font-medium text-kenya-green dark:text-kenya-gold-light bg-kenya-green/5 dark:bg-kenya-gold/5 px-4 py-2 rounded-xl">
+                        <i class="fa-solid fa-spinner fa-spin"></i>
+                        <span id="paymentTimer">Waiting for confirmation...</span>
+                    </div>
+                </div>
+                <div id="paymentResult" hidden class="text-center py-6">
+                    <div id="paymentResultIcon" class="w-24 h-24 mx-auto rounded-full grid place-items-center text-4xl mb-6 bg-gradient-to-br from-kenya-green/10 to-kenya-green/5 border border-kenya-green/10"><i class="fa-solid fa-check-circle text-kenya-green"></i></div>
+                    <h4 class="font-display font-bold text-2xl text-county-800 dark:text-white" id="paymentResultTitle">Payment Initiated!</h4>
+                    <p class="text-sm text-slate-500 mt-2 max-w-xs mx-auto" id="paymentResultMsg">Your KES 500 verification fee has been received.</p>
+                    <div id="paymentReceipt" class="text-left bg-slate-50 dark:bg-county-800/50 rounded-2xl p-4 mt-6 text-sm border border-kenya-green/5" hidden></div>
+                    <button id="paymentModalDoneBtn" class="btn-primary w-full mt-6 py-3.5"><i class="fa-solid fa-check"></i> Done</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toastWrap"></div>
+    <script>
+        (function() {
+            "use strict";
+
+            /* ============================================================
+               COUNTY NURSE INTERVIEW PANEL — FULL JAVASCRIPT
+               ============================================================ */
+
+            var $ = function(s, r) {
+                return (r || document).querySelector(s);
+            };
+            var $$ = function(s, r) {
+                return Array.from((r || document).querySelectorAll(s));
+            };
+            var KES = function(n) {
+                return 'KSh ' + Number(n || 0).toLocaleString('en-KE', {
+                    maximumFractionDigits: 0
+                });
+            };
+            var REGISTRATION_FEE = 500; // KES 500
+
+            var esc = function(s) {
+                var str = String(s || '');
+                return str.replace(/[&<>"']/g, function(c) {
+                    if (c === '&') return '&amp;';
+                    if (c === '<') return '&lt;';
+                    if (c === '>') return '&gt;';
+                    if (c === '"') return '&quot;';
+                    if (c === "'") return '&#39;';
+                    return c;
+                });
+            };
+
+            var uid = function() {
+                return 'NRS' + Date.now().toString(36).toUpperCase() + Math.random().toString(36).slice(2, 5).toUpperCase();
+            };
+
+            /* ========== DATE HELPERS ========== */
+            var formatDate = function(ts) {
+                var d = new Date(ts);
+                return d.toLocaleDateString('en-KE', {
+                    weekday: 'short',
+                    year: 'numeric',
+                    month: 'short',
+                    day: 'numeric'
+                });
+            };
+
+            var formatTime = function(ts) {
+                var d = new Date(ts);
+                return d.toLocaleTimeString('en-KE', {
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+            };
+
+            var formatSlot = function(ts) {
+                var d = new Date(ts);
+                return d.toLocaleDateString('en-KE', {
+                        weekday: 'long',
+                        year: 'numeric',
+                        month: 'long',
+                        day: 'numeric'
+                    }) +
+                    ' at ' + d.toLocaleTimeString('en-KE', {
+                        hour: '2-digit',
+                        minute: '2-digit'
+                    });
+            };
+
+            /* ========== INTERVIEW SLOTS ========== */
+            var generateSlots = function() {
+                var slots = [];
+                var now = Date.now();
+                var base = new Date(now);
+                base.setDate(base.getDate() + 7);
+                base.setHours(8, 0, 0, 0);
+
+                var days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
+                var times = [{
+                    h: 8,
+                    m: 0,
+                    label: '8:00 AM'
+                }, {
+                    h: 9,
+                    m: 0,
+                    label: '9:00 AM'
+                }, {
+                    h: 10,
+                    m: 0,
+                    label: '10:00 AM'
+                }, {
+                    h: 11,
+                    m: 0,
+                    label: '11:00 AM'
+                }, {
+                    h: 13,
+                    m: 0,
+                    label: '1:00 PM'
+                }, {
+                    h: 14,
+                    m: 0,
+                    label: '2:00 PM'
+                }, {
+                    h: 15,
+                    m: 0,
+                    label: '3:00 PM'
+                }, {
+                    h: 16,
+                    m: 0,
+                    label: '4:00 PM'
+                }];
+
+                var slotId = 0;
+                for (var d = 0; d < 5; d++) {
+                    for (var t = 0; t < times.length; t++) {
+                        var slotDate = new Date(base);
+                        slotDate.setDate(slotDate.getDate() + d);
+                        slotDate.setHours(times[t].h, times[t].m, 0, 0);
+                        slotId++;
+                        slots.push({
+                            id: 'SLOT-' + slotId,
+                            date: slotDate.getTime(),
+                            label: days[d] + ', ' + formatDate(slotDate.getTime()) + ' — ' + times[t].label,
+                            day: days[d],
+                            timeLabel: times[t].label,
+                            taken: false
+                        });
+                    }
+                }
+                return slots;
+            };
+
+            var interviewSlots = generateSlots();
+
+            /* ========== DATABASE ========== */
+            var DB = {
+                get nurses() {
+                    try {
+                        return JSON.parse(localStorage.getItem('nurse_interview_v1') || '[]');
+                    } catch (e) {
+                        return [];
+                    }
+                },
+                set nurses(v) {
+                    localStorage.setItem('nurse_interview_v1', JSON.stringify(v));
+                },
+                get current() {
+                    try {
+                        return JSON.parse(localStorage.getItem('nurse_current_v1') || 'null');
+                    } catch (e) {
+                        return null;
+                    }
+                },
+                set current(v) {
+                    localStorage.setItem('nurse_current_v1', JSON.stringify(v));
+                }
+            };
+
+            /* ========== TOAST ========== */
+            var toast = function(msg, type) {
+                type = type || 'success';
+                var icons = {
+                    success: 'fa-circle-check text-green-500',
+                    error: 'fa-circle-xmark text-red-500',
+                    info: 'fa-circle-info text-kenya-green',
+                    warning: 'fa-triangle-exclamation text-amber-500'
+                };
+                var icon = icons[type] || icons.success;
+                var el = document.createElement('div');
+                el.className = 'toast-el glass-strong rounded-2xl px-4 py-3.5 shadow-xl flex items-start gap-3 border border-kenya-green/10';
+                el.innerHTML = '<i class="fa-solid ' + icon + ' text-lg mt-0.5"></i><p class="text-sm font-medium flex-1 text-slate-700 dark:text-slate-200">' + esc(msg) + '</p>';
+                document.getElementById('toastWrap').appendChild(el);
+                setTimeout(function() {
+                    el.style.transition = 'all .35s ease';
+                    el.style.opacity = '0';
+                    el.style.transform = 'translateX(30px) scale(0.95)';
+                    setTimeout(function() {
+                        el.remove();
+                    }, 350);
+                }, 4000);
+            };
+
+            /* ========== STK PUSH ========== */
+            var triggerSTKPush = async function(phone, amount) {
+                try {
+                    console.log('[NURSE STK] To', phone, 'KES', amount);
+                    var r = await fetch('/api/stk-push', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            amount: amount,
+                            phone_number: phone,
+                            account_reference: 'NRSREG',
+                            transaction_desc: 'Nurse Interview Verification Fee KES ' + amount
+                        })
+                    });
+                    return await r.json();
+                } catch (e) {
+                    console.error('[NURSE STK Error]', e);
+                    return {
+                        success: false,
+                        message: e.message || 'Network error — is the backend running?'
+                    };
+                }
+            };
+
+            var formatPhone = function(raw) {
+                var p = raw.replace(/[\s\-]/g, '');
+                if (p.startsWith('+')) p = p.slice(1);
+                if (p.startsWith('254')) return p;
+                if (p.startsWith('0')) return '254' + p.slice(1);
+                if (p.startsWith('7') || p.startsWith('1')) return '254' + p;
+                return p;
+            };
+
+            /* ========== UPDATE SLOT TAKEN STATUS ========== */
+            var refreshSlotAvailability = function() {
+                // Reset all slots to not taken
+                interviewSlots.forEach(function(s) {
+                    s.taken = false;
+                });
+                // Mark taken slots from DB
+                var nurses = DB.nurses;
+                nurses.forEach(function(t) {
+                    if (t.interviewSlotId) {
+                        interviewSlots.forEach(function(s) {
+                            if (s.id === t.interviewSlotId) s.taken = true;
+                        });
+                    }
+                });
+            };
+
+            /* ========== NAVIGATION ========== */
+            var navigate = function(page) {
+                if (page === 'admin') {
+                    document.getElementById('adminLoginModal').classList.remove('hidden');
+                    return;
+                }
+                $$('[data-page]').forEach(function(el) {
+                    el.hidden = el.dataset.page !== page;
+                });
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+                if (page === 'dashboard') renderDashboard();
+                if (page === 'apply') resetForm();
+            };
+
+            document.addEventListener('click', function(e) {
+                var nav = e.target.closest('[data-nav]');
+                if (nav) {
+                    e.preventDefault();
+                    navigate(nav.getAttribute('data-nav'));
+                }
+            });
+
+            /* ========== DARK MODE ========== */
+            var isDark = localStorage.getItem('nurse_dark_v1') === 'true';
+            if (isDark) document.documentElement.classList.add('dark');
+            var updateDarkIcon = function() {
+                var icon = document.getElementById('darkIcon');
+                if (document.documentElement.classList.contains('dark')) {
+                    icon.className = 'fa-solid fa-sun text-amber-400';
+                } else {
+                    icon.className = 'fa-regular fa-moon text-slate-500';
+                }
+            };
+            updateDarkIcon();
+            document.getElementById('darkModeToggle').addEventListener('click', function() {
+                document.documentElement.classList.toggle('dark');
+                localStorage.setItem('nurse_dark_v1', document.documentElement.classList.contains('dark'));
+                updateDarkIcon();
+            });
+
+            /* ========== ADMIN LOGIN ========== */
+            document.getElementById('adminLoginBtn').addEventListener('click', function() {
+                var u = document.getElementById('adminLoginUser').value.trim();
+                var p = document.getElementById('adminLoginPass').value;
+                if (u === 'countypanel' && p === 'Nurse2026') {
+                    document.getElementById('adminLoginModal').classList.add('hidden');
+                    document.getElementById('adminLoginUser').value = '';
+                    document.getElementById('adminLoginPass').value = '';
+                    document.getElementById('adminLoginError').textContent = '';
+                    $$('[data-page]').forEach(function(el) {
+                        el.hidden = el.dataset.page !== 'admin';
+                    });
+                    renderAdmin();
+                    toast('Welcome, County Interview Panel', 'success');
+                } else {
+                    document.getElementById('adminLoginError').textContent = '\u00a0 Invalid credentials. Try again.';
+                }
+            });
+            document.getElementById('adminLoginCancel').addEventListener('click', function() {
+                document.getElementById('adminLoginModal').classList.add('hidden');
+                document.getElementById('adminLoginError').textContent = '';
+            });
+            document.getElementById('adminLoginModal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.add('hidden');
+                    document.getElementById('adminLoginError').textContent = '';
+                }
+            });
+
+            /* ========== MULTI-STEP FORM ========== */
+            var step = 1;
+
+            var renderStepper = function() {
+                var labels = ['Personal', 'Credentials & Slot', 'Review & Pay'];
+                var html = '';
+                for (var i = 0; i < labels.length; i++) {
+                    var n = i + 1;
+                    var done = n < step;
+                    var active = n === step;
+                    var cls = 'step-circle ' + (done ? 'done' : active ? 'active' : 'pending');
+                    var lineCls = 'step-line ' + (n <= step ? 'done' : 'pending');
+                    var content = done ? '<i class="fa-solid fa-check"></i>' : n;
+                    html += '<div class="flex items-center flex-1">' +
+                        '<div class="flex flex-col items-center gap-1.5">' +
+                        '<div class="' + cls + '">' + content + '</div>' +
+                        '<span class="text-xs font-semibold tracking-wide ' + (active ? 'text-kenya-green dark:text-kenya-gold-light' : 'text-slate-400') + '">' + labels[i] + '</span></div>';
+                    if (i < labels.length - 1) html += '<div class="' + lineCls + '"></div>';
+                }
+                document.getElementById('stepper').innerHTML = html;
+            };
+
+            var showStep = function() {
+                $$('#regForm [data-step]').forEach(function(s) {
+                    s.hidden = +s.dataset.step !== step;
+                });
+                document.getElementById('prevBtn').hidden = step === 1;
+                document.getElementById('nextBtn').hidden = step === 3;
+                document.getElementById('submitBtn').hidden = step !== 3;
+                renderStepper();
+                if (step === 3) renderReview();
+                if (step === 2) renderSlotCards();
+            };
+
+            document.addEventListener('change', function(e) {
+                if (e.target.matches('input[type=radio]')) {
+                    var g = e.target.closest('[id$=Group]');
+                    if (g) g.querySelectorAll('.radio-card').forEach(function(c) {
+                        c.classList.toggle('selected', c.contains(e.target) && e.target.checked);
+                    });
+                }
+            });
+
+            var validateStep = function() {
+                $$('#regForm .form-error').forEach(function(e) {
+                    e.textContent = '';
+                });
+                $$('#regForm .invalid').forEach(function(e) {
+                    e.classList.remove('invalid');
+                });
+                var d = new FormData(document.getElementById('regForm'));
+                var ok = true;
+                var fail = function(n, m) {
+                    var f = document.querySelector('#regForm [name="' + n + '"]');
+                    if (f) {
+                        f.classList.add('invalid');
+                        var err = f.closest('div') && f.closest('div').querySelector('.form-error');
+                        if (err) err.textContent = m;
+                    }
+                    ok = false;
+                };
+                if (step === 1) {
+                    if (!(d.get('fullName') || '').trim() || (d.get('fullName') || '').trim().length < 3) fail('fullName', 'Enter your full name');
+                    if (!/^\d{6,9}$/.test((d.get('nationalId') || '').trim())) fail('nationalId', 'Valid National ID (6-9 digits)');
+                    if (!/^(0?7\d{8}|011\d{8}|\+?2547\d{8}|\+?25411\d{7})$/.test((d.get('phone') || '').replace(/\s/g, ''))) fail('phone', 'Enter a valid Kenyan phone number');
+                    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((d.get('email') || '').trim())) fail('email', 'Enter a valid email address');
+                    if (!d.get('dob')) fail('dob', 'Date of birth is required');
+                    if (!d.get('gender')) fail('gender', 'Please select your gender');
+                }
+                if (step === 2) {
+                    var nck = (d.get('nckNumber') || '').trim();
+                    if (!nck || nck.length < 3) fail('nckNumber', 'Enter your NCK license number');
+                    if (!d.get('qualification')) fail('qualification', 'Select your qualification level');
+                    if (!d.get('specialization')) fail('specialization', 'Select your specialization');
+                    if (!d.get('county')) fail('county', 'Select your county');
+                    if (!d.get('empStatus')) fail('empStatus', 'Select employment status');
+                    if (!d.get('interviewSlot')) fail('interviewSlot', 'Please select an interview slot');
+                }
+                if (step === 3) {
+                    if (!d.get('terms')) {
+                        var e = document.querySelector('#regForm .form-error[data-for=terms]');
+                        if (e) e.textContent = 'You must accept the terms to continue';
+                        ok = false;
+                    }
+                }
+                return ok;
+            };
+
+            document.getElementById('nextBtn').addEventListener('click', function() {
+                if (validateStep()) {
+                    step++;
+                    showStep();
+                }
+            });
+            document.getElementById('prevBtn').addEventListener('click', function() {
+                if (step > 1) {
+                    step--;
+                    showStep();
+                }
+            });
+
+            var renderReview = function() {
+                var d = new FormData(document.getElementById('regForm'));
+                var slotId = d.get('interviewSlot');
+                var slotLabel = 'Not selected';
+                interviewSlots.forEach(function(s) {
+                    if (s.id === slotId) slotLabel = s.label;
+                });
+                var rows = [
+                    ['Full Name', d.get('fullName')],
+                    ['National ID', d.get('nationalId')],
+                    ['Phone', d.get('phone')],
+                    ['Email', d.get('email')],
+                    ['Gender', d.get('gender')],
+                    ['NCK License', 'NCK/' + (d.get('nckNumber') || '')],
+                    ['Qualification', d.get('qualification')],
+                    ['Specialization', d.get('specialization')],
+                    ['County', d.get('county')],
+                    ['Experience', (d.get('experience') || '0') + ' year(s)'],
+                    ['Employment Status', d.get('empStatus')]
+                ];
+                var html = '';
+                for (var i = 0; i < rows.length; i++) {
+                    html += '<div class="flex justify-between py-2.5 border-b border-kenya-green/5 last:border-0"><span class="text-sm text-slate-500">' + rows[i][0] + '</span><span class="font-semibold text-sm text-slate-800 dark:text-slate-200">' + esc(rows[i][1] || '-') + '</span></div>';
+                }
+                document.getElementById('reviewBox').innerHTML = html;
+                document.getElementById('reviewSlotDisplay').textContent = slotLabel;
+            };
+
+            /* ========== SLOT CARDS ========== */
+            var renderSlotCards = function() {
+                var grid = document.getElementById('slotGrid');
+                refreshSlotAvailability();
+                grid.innerHTML = '';
+                interviewSlots.forEach(function(slot) {
+                    var taken = slot.taken;
+                    var card = document.createElement('div');
+                    card.className = 'slot-card rounded-xl p-3.5 border border-kenya-green/15 bg-white/60 dark:bg-county-800/40 text-center ' +
+                        (taken ? 'opacity-40 pointer-events-none' : '');
+                    card.dataset.slotId = slot.id;
+                    card.innerHTML =
+                        '<p class="font-semibold text-sm text-county-800 dark:text-white">' + esc(slot.day) + '</p>' +
+                        '<p class="text-xs text-slate-400 mt-0.5">' + esc(formatDate(slot.date)) + '</p>' +
+                        '<p class="text-xs font-bold text-kenya-green dark:text-kenya-gold-light mt-1.5">' + esc(slot.timeLabel) + '</p>' +
+                        (taken ? '<p class="text-xs text-red-400 mt-1"><i class="fa-solid fa-circle-xmark mr-1"></i>Booked</p>' :
+                            '<p class="text-xs text-slate-400 mt-1"><i class="fa-regular fa-circle-check mr-1"></i>Available</p>');
+                    grid.appendChild(card);
+
+                    if (!taken) {
+                        card.addEventListener('click', function() {
+                            grid.querySelectorAll('.slot-card').forEach(function(c) {
+                                c.classList.remove('selected');
+                            });
+                            card.classList.add('selected');
+                            document.querySelector('[name="interviewSlot"]').value = slot.id;
+                            var rev = document.getElementById('reviewSlotDisplay');
+                            if (rev) rev.textContent = slot.label;
+                        });
+                    }
+                });
+            };
+
+            /* ========== FORM SUBMIT ========== */
+            document.getElementById('regForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                if (!validateStep()) return;
+                var sb = document.getElementById('submitBtn');
+                sb.disabled = true;
+                sb.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Submitting...';
+                setTimeout(function() {
+                    var d = new FormData(document.getElementById('regForm'));
+                    var slotId = d.get('interviewSlot');
+                    var slotLabel = 'Not selected';
+                    interviewSlots.forEach(function(s) {
+                        if (s.id === slotId) {
+                            slotLabel = s.label;
+                            s.taken = true;
+                        }
+                    });
+
+                    var nurse = {
+                        id: uid(),
+                        fullName: d.get('fullName'),
+                        nationalId: d.get('nationalId'),
+                        phone: d.get('phone'),
+                        email: d.get('email'),
+                        dob: d.get('dob'),
+                        gender: d.get('gender'),
+                        nckNumber: d.get('nckNumber'),
+                        qualification: d.get('qualification'),
+                        specialization: d.get('specialization'),
+                        experience: d.get('experience') || '0',
+                        county: d.get('county'),
+                        empStatus: d.get('empStatus'),
+                        interviewSlotId: slotId,
+                        interviewSlotLabel: slotLabel,
+                        status: 'pending',
+                        feePaid: false,
+                        feeAmount: REGISTRATION_FEE,
+                        createdAt: Date.now(),
+                        tx: [],
+                        notifications: [{
+                            icon: 'fa-hourglass-half',
+                            text: 'Application submitted. Pay KES ' + REGISTRATION_FEE + ' verification fee to confirm your interview slot.',
+                            date: Date.now()
+                        }]
+                    };
+                    var nurses = DB.nurses;
+                    nurses.unshift(nurse);
+                    DB.nurses = nurses;
+                    DB.current = nurse.id;
+                    sb.disabled = false;
+                    sb.innerHTML = 'Submit for Review <i class="fa-solid fa-paper-plane"></i>';
+                    toast('Application submitted! Please pay KES ' + REGISTRATION_FEE + ' via M-Pesa to confirm your slot.', 'success');
+                    navigate('dashboard');
+                }, 1200);
+            });
+
+            var resetForm = function() {
+                document.getElementById('regForm').reset();
+                step = 1;
+                $$('.radio-card').forEach(function(c) {
+                    c.classList.remove('selected');
+                });
+                showStep();
+                // Clear slot selection
+                document.querySelector('[name="interviewSlot"]').value = '';
+                var grid = document.getElementById('slotGrid');
+                if (grid) grid.querySelectorAll('.slot-card').forEach(function(c) {
+                    c.classList.remove('selected');
+                });
+            };
+            showStep();
+
+            /* ========== DASHBOARD ========== */
+            var currentNurse = function() {
+                var id = DB.current;
+                return id ? DB.nurses.find(function(t) {
+                    return t.id === id;
+                }) : null;
+            };
+
+            var renderDashboard = function() {
+                var t = currentNurse();
+                if (!t) {
+                    document.getElementById('dashName').textContent = 'Not Registered';
+                    document.getElementById('dashNckDisplay').textContent = '';
+                    document.getElementById('dashStatus').textContent = 'No Application';
+                    document.getElementById('dashStatus').className = 'font-display text-lg font-extrabold text-slate-400 dark:text-slate-500 mt-1';
+                    document.getElementById('statusTracker').innerHTML =
+                        '<p class="text-sm text-slate-400 py-4">You have not submitted an application yet.</p>' +
+                        '<button data-nav="apply" class="btn-primary text-sm px-5 py-2.5 mt-1"><i class="fa-solid fa-pen-to-square"></i> Register Now</button>';
+                    document.getElementById('interviewDetails').innerHTML = '<p class="text-sm text-slate-400 py-4">No interview scheduled.</p>';
+                    document.getElementById('dashPayBtn').hidden = true;
+                    return;
+                }
+                document.getElementById('dashPayBtn').hidden = false;
+
+                var nameParts = t.fullName.split(' ');
+                document.getElementById('dashName').textContent = nameParts[0] + ' ' + (nameParts.length > 1 ? nameParts[nameParts.length - 1] : '');
+                document.getElementById('dashNckDisplay').textContent = 'NCK License: NCK/' + esc(t.nckNumber || '');
+
+                var statusMap = {
+                    'pending': {
+                        label: 'Pending Payment',
+                        cls: 'badge-pending'
+                    },
+                    'shortlisted': {
+                        label: 'Shortlisted for Interview',
+                        cls: 'badge-shortlisted'
+                    },
+                    'interviewed': {
+                        label: 'Interview Completed',
+                        cls: 'badge-interview'
+                    },
+                    'approved': {
+                        label: 'Approved by Panel',
+                        cls: 'badge-approved'
+                    },
+                    'rejected': {
+                        label: 'Rejected',
+                        cls: 'badge-rejected'
+                    },
+                    'active': {
+                        label: 'Portal Active',
+                        cls: 'badge-active'
+                    }
+                };
+                var st = statusMap[t.status] || statusMap.pending;
+                document.getElementById('dashStatus').textContent = st.label;
+                document.getElementById('dashStatus').className = 'badge ' + st.cls + ' text-sm';
+
+                // Pay button
+                if (t.feePaid || t.status === 'shortlisted' || t.status === 'interviewed' || t.status === 'approved' || t.status === 'active') {
+                    document.getElementById('dashPayBtn').textContent = '✓ Fee Paid';
+                    document.getElementById('dashPayBtn').disabled = true;
+                    document.getElementById('dashPayBtn').className = 'mt-3 w-full bg-slate-200 dark:bg-county-600 text-slate-400 dark:text-slate-500 font-bold text-sm px-4 py-2.5 rounded-xl cursor-not-allowed';
+                } else {
+                    document.getElementById('dashPayBtn').textContent = 'Pay KES ' + REGISTRATION_FEE + ' Now';
+                    document.getElementById('dashPayBtn').disabled = false;
+                    document.getElementById('dashPayBtn').className = 'mt-3 w-full btn-primary text-sm px-4 py-2.5 shadow-md';
+                }
+
+                // Timeline
+                var steps = [{
+                    label: 'Application Submitted',
+                    done: true,
+                    icon: 'fa-file-pen'
+                }, {
+                    label: 'Verification Fee (KES ' + REGISTRATION_FEE + ')',
+                    done: t.feePaid,
+                    icon: 'fa-money-bill-wave'
+                }, {
+                    label: 'Panel Review',
+                    done: t.status === 'shortlisted' || t.status === 'interviewed' || t.status === 'approved' || t.status === 'active',
+                    icon: 'fa-users-gear'
+                }, {
+                    label: 'Shortlisted',
+                    done: t.status === 'shortlisted' || t.status === 'interviewed' || t.status === 'approved' || t.status === 'active',
+                    icon: 'fa-check-to-slot'
+                }, {
+                    label: 'Interview Completed',
+                    done: t.status === 'interviewed' || t.status === 'approved' || t.status === 'active',
+                    icon: 'fa-circle-check'
+                }];
+                var th = '';
+                for (var i = 0; i < steps.length; i++) {
+                    var s = steps[i];
+                    var iconCls = s.done ? 'bg-kenya-green text-white' : 'bg-slate-100 dark:bg-county-700 text-slate-400';
+                    var txtCls = s.done ? 'text-kenya-green dark:text-kenya-gold-light font-medium' : 'text-slate-400';
+                    th += '<div class="flex items-start gap-3 py-2.5">' +
+                        '<div class="w-9 h-9 rounded-xl grid place-items-center text-xs flex-shrink-0 ' + iconCls + '"><i class="fa-solid ' + s.icon + '"></i></div>' +
+                        '<div class="pt-1"><p class="text-sm ' + txtCls + '">' + esc(s.label) + '</p></div></div>';
+                }
+                document.getElementById('statusTracker').innerHTML = th;
+
+                // Interview Details
+                var slotHtml = '';
+                if (t.interviewSlotLabel) {
+                    slotHtml += '<div class="flex items-start gap-3 py-2.5 px-3.5 bg-nurse-400/5 dark:bg-nurse-400/5 rounded-xl border border-nurse-400/10">' +
+                        '<div class="w-9 h-9 bg-nurse-400/20 rounded-xl grid place-items-center text-xs flex-shrink-0"><i class="fa-solid fa-calendar-day text-nurse-500"></i></div>' +
+                        '<div><p class="text-sm font-medium text-county-800 dark:text-white">Interview Slot</p>' +
+                        '<p class="text-xs text-slate-500 mt-0.5">' + esc(t.interviewSlotLabel) + '</p></div></div>';
+                } else {
+                    slotHtml = '<p class="text-sm text-slate-400 py-4">No interview slot selected yet.</p>';
+                }
+                slotHtml += '<div class="flex items-start gap-3 py-2.5 px-3.5 bg-kenya-green/5 rounded-xl border border-kenya-green/5 mt-2">' +
+                    '<div class="w-9 h-9 bg-kenya-green/20 rounded-xl grid place-items-center text-xs flex-shrink-0"><i class="fa-solid fa-user-nurse text-kenya-green"></i></div>' +
+                    '<div><p class="text-sm font-medium text-county-800 dark:text-white">NCK License</p>' +
+                    '<p class="text-xs text-slate-500 mt-0.5 font-mono">NCK/' + esc(t.nckNumber || '-') + '</p></div></div>';
+
+                var txs = t.tx || [];
+                if (txs.length > 0) {
+                    slotHtml += '<div class="border-t border-kenya-green/5 mt-3 pt-3"><p class="text-xs font-semibold text-slate-400 mb-2 uppercase tracking-wider">Payment History</p></div>';
+                    slotHtml += txs.map(function(tx) {
+                        var isOut = tx.dir === 'out';
+                        return '<div class="flex justify-between items-center py-2 px-3 bg-slate-50 dark:bg-county-800/40 rounded-lg border border-kenya-green/5">' +
+                            '<div class="flex items-center gap-2"><span class="w-7 h-7 rounded-lg grid place-items-center text-xs ' +
+                            (isOut ? 'bg-amber-50 dark:bg-amber-900/20 text-amber-500' : 'bg-green-50 dark:bg-green-900/20 text-green-500') + '">' +
+                            '<i class="fa-solid ' + (isOut ? 'fa-arrow-up-right-from-square' : 'fa-arrow-down-left-from-square') + '"></i></span>' +
+                            '<span class="text-xs text-slate-600 dark:text-slate-300">' + esc(tx.t || 'Transaction') + '</span></div>' +
+                            '<span class="text-xs font-bold ' + (isOut ? 'text-amber-500' : 'text-green-500') + '">' + (isOut ? '-' : '+') + KES(tx.amt) + '</span></div>';
+                    }).join('');
+                }
+                document.getElementById('interviewDetails').innerHTML = slotHtml;
+            };
+
+            /* ========== PAYMENT MODAL ========== */
+            var paymentTimerId = null;
+
+            var openPaymentModal = function() {
+                var t = currentNurse();
+                if (!t) {
+                    toast('Please register first.', 'error');
+                    return;
+                }
+                if (t.feePaid) {
+                    toast('Fee already paid!', 'info');
+                    return;
+                }
+                document.getElementById('paymentInput').hidden = false;
+                document.getElementById('paymentProcessing').hidden = true;
+                document.getElementById('paymentResult').hidden = true;
+                var pv = (t.phone || '').replace(/^(\+?254|0)/, '');
+                document.getElementById('paymentPhone').value = pv;
+                document.getElementById('paymentError').textContent = '';
+                document.getElementById('paymentPhone').classList.remove('invalid');
+                document.getElementById('paymentModal').classList.remove('hidden');
+            };
+
+            var closePaymentModal = function() {
+                document.getElementById('paymentModal').classList.add('hidden');
+                if (paymentTimerId) {
+                    clearInterval(paymentTimerId);
+                    paymentTimerId = null;
+                }
+            };
+
+            document.getElementById('paymentModalCloseBtn').addEventListener('click', closePaymentModal);
+            document.getElementById('paymentModalBackdrop').addEventListener('click', closePaymentModal);
+            document.getElementById('paymentModalDoneBtn').addEventListener('click', closePaymentModal);
+
+            document.addEventListener('click', function(e) {
+                var btn = e.target.closest('#dashPayBtn');
+                if (btn && !btn.disabled) {
+                    e.preventDefault();
+                    openPaymentModal();
+                }
+            });
+
+            /* ========== STK PUSH FLOW ========== */
+            document.getElementById('paymentStart').addEventListener('click', async function() {
+                var raw = document.getElementById('paymentPhone').value.replace(/\s/g, '');
+                if (!/^(7\d{8}|11\d{7})$/.test(raw)) {
+                    document.getElementById('paymentError').textContent = 'Enter a valid M-Pesa number (e.g. 712345678)';
+                    document.getElementById('paymentPhone').classList.add('invalid');
+                    return;
+                }
+                document.getElementById('paymentPhone').classList.remove('invalid');
+                document.getElementById('paymentError').textContent = '';
+                var phone = formatPhone(raw);
+                var btn = document.getElementById('paymentStart');
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending STK Push...';
+                var stk = await triggerSTKPush(phone, REGISTRATION_FEE);
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-arrow-up-from-bracket"></i> Pay with M-Pesa';
+
+                if (stk && stk.success) {
+                    document.getElementById('paymentInput').hidden = true;
+                    document.getElementById('paymentProcessing').hidden = false;
+                    var countdown = 30;
+                    document.getElementById('paymentTimer').textContent = 'Waiting... ' + countdown + 's';
+                    if (paymentTimerId) clearInterval(paymentTimerId);
+                    paymentTimerId = setInterval(function() {
+                        countdown--;
+                        if (countdown >= 0) document.getElementById('paymentTimer').textContent = 'Waiting... ' + countdown + 's';
+                        if (countdown <= 0) {
+                            clearInterval(paymentTimerId);
+                            paymentTimerId = null;
+                            var nurse = currentNurse();
+                            if (nurse) {
+                                document.getElementById('paymentProcessing').hidden = true;
+                                document.getElementById('paymentResult').hidden = false;
+                                document.getElementById('paymentResultTitle').textContent = 'STK Push Sent!';
+                                document.getElementById('paymentResultMsg').textContent = 'Check your phone, enter your M-Pesa PIN to authorize KES ' + REGISTRATION_FEE + '.';
+
+                                var merchantId = (stk.data && stk.data.MerchantRequestID) || 'N/A';
+                                var stkMsg = (stk && stk.message) || 'Pending confirmation';
+
+                                var receipt = document.getElementById('paymentReceipt');
+                                receipt.hidden = false;
+                                receipt.innerHTML =
+                                    '<div class="flex justify-between py-1.5"><span class="text-slate-400">Merchant Request</span><span class="font-semibold text-xs font-mono">' + esc(merchantId) + '</span></div>' +
+                                    '<div class="flex justify-between py-1.5"><span class="text-slate-400">Amount</span><span class="font-semibold text-kenya-green">KES ' + REGISTRATION_FEE + '</span></div>' +
+                                    '<div class="flex justify-between py-1.5"><span class="text-slate-400">Phone</span><span class="font-semibold">+254 ' + esc(phone.replace('254', '')) + '</span></div>' +
+                                    '<div class="flex justify-between py-1.5 border-t border-kenya-green/5 mt-1 pt-2"><span class="text-slate-400">Status</span><span class="text-amber-500 font-semibold text-xs"><i class="fa-solid fa-clock mr-1"></i>' + esc(stkMsg) + '</span></div>';
+
+                                var nurses = DB.nurses;
+                                var idx = -1;
+                                for (var i = 0; i < nurses.length; i++) {
+                                    if (nurses[i].id === nurse.id) {
+                                        idx = i;
+                                        break;
+                                    }
+                                }
+                                if (idx !== -1) {
+                                    nurses[idx].feePaid = true;
+                                    nurses[idx].status = 'pending';
+                                    if (!nurses[idx].tx) nurses[idx].tx = [];
+                                    nurses[idx].tx.unshift({
+                                        t: 'Verification Fee KES ' + REGISTRATION_FEE,
+                                        amt: REGISTRATION_FEE,
+                                        dir: 'out',
+                                        date: Date.now()
+                                    });
+                                    if (!nurses[idx].notifications) nurses[idx].notifications = [];
+                                    nurses[idx].notifications.push({
+                                        icon: 'fa-clock',
+                                        text: 'STK push sent. Awaiting M-Pesa confirmation & panel review.',
+                                        date: Date.now()
+                                    });
+                                    DB.nurses = nurses;
+                                }
+                                toast('STK Push sent to phone! Enter PIN to complete KES ' + REGISTRATION_FEE + ' payment.', 'success');
+                                renderDashboard();
+                            }
+                        }
+                    }, 1000);
+                } else {
+                    var errMsg = 'STK push failed. Please try again.';
+                    if (stk && stk.message) errMsg = stk.message;
+                    else if (!stk) errMsg = 'No response from server. Is your backend running?';
+                    document.getElementById('paymentError').textContent = errMsg;
+                    document.getElementById('paymentPhone').classList.add('invalid');
+                    toast('Payment failed: ' + errMsg, 'error');
+                }
+            });
+
+            /* ========== ADMIN PANEL ========== */
+            var renderAdmin = function() {
+                var nurses = DB.nurses;
+                refreshSlotAvailability();
+
+                // Stats
+                var total = nurses.length;
+                var pending = nurses.filter(function(t) {
+                    return t.status === 'pending' || (t.feePaid && t.status === 'pending');
+                }).length;
+                var shortlisted = nurses.filter(function(t) {
+                    return t.status === 'shortlisted';
+                }).length;
+                var interviewed = nurses.filter(function(t) {
+                    return t.status === 'interviewed' || t.status === 'approved' || t.status === 'active';
+                }).length;
+
+                document.getElementById('statTotal').textContent = total;
+                document.getElementById('statPending').textContent = pending;
+                document.getElementById('statShortlisted').textContent = shortlisted;
+                document.getElementById('statInterviewed').textContent = interviewed;
+
+                if (nurses.length === 0) {
+                    document.getElementById('adminTable').innerHTML =
+                        '<tr><td colspan="9" class="text-center text-slate-400 py-16 text-sm">' +
+                        '<i class="fa-solid fa-inbox text-3xl text-slate-300 dark:text-slate-600 mb-3 block"></i>' +
+                        'No applicants yet. Click "Load Sample Data" to add demo entries.</td></tr>';
+                    return;
+                }
+
+                var html = '';
+                for (var i = 0; i < nurses.length; i++) {
+                    var t = nurses[i];
+
+                    var statusCls = 'badge-pending';
+                    var statusLabel = 'Pending';
+                    if (t.status === 'shortlisted') {
+                        statusCls = 'badge-shortlisted';
+                        statusLabel = 'Shortlisted';
+                    }
+                    if (t.status === 'interviewed') {
+                        statusCls = 'badge-interview';
+                        statusLabel = 'Interviewed';
+                    }
+                    if (t.status === 'approved') {
+                        statusCls = 'badge-approved';
+                        statusLabel = 'Approved';
+                    }
+                    if (t.status === 'active') {
+                        statusCls = 'badge-active';
+                        statusLabel = 'Active';
+                    }
+                    if (t.status === 'rejected') {
+                        statusCls = 'badge-rejected';
+                        statusLabel = 'Rejected';
+                    }
+
+                    var feeCls = t.feePaid ? 'text-kenya-green dark:text-green-400' : 'text-amber-500';
+                    var feeLabel = t.feePaid ? '<i class="fa-solid fa-check-circle mr-1"></i>Paid' : '<i class="fa-solid fa-clock mr-1"></i>Pending';
+
+                    var actions = '';
+                    if (t.feePaid && t.status === 'pending') {
+                        actions = '<button data-admin-shortlist="' + t.id + '" class="bg-nurse-500 hover:bg-nurse-600 text-white px-3 py-1.5 rounded-lg text-xs font-semibold transition mr-1.5 shadow-sm"><i class="fa-solid fa-list-check mr-1"></i>Shortlist</button>' +
+                            '<button data-admin-reject="' + t.id + '" class="bg-red-500 hover:bg-red-600 text-white px-3 py-1.5 rounded-lg text-xs font-semibold transition"><i class="fa-solid fa-xmark mr-1"></i>Reject</button>';
+                    } else if (t.status === 'shortlisted') {
+                        actions = '<button data-admin-interviewed="' + t.id + '" class="bg-kenya-green hover:bg-kenya-green-dark text-white px-3 py-1.5 rounded-lg text-xs font-semibold transition shadow-sm"><i class="fa-solid fa-check mr-1"></i>Mark Interviewed</button>';
+                    } else if (t.status === 'interviewed') {
+                        actions = '<button data-admin-activate="' + t.id + '" class="bg-sky-500 hover:bg-sky-600 text-white px-3 py-1.5 rounded-lg text-xs font-semibold transition shadow-sm"><i class="fa-solid fa-rocket mr-1"></i>Activate</button>';
+                    } else if (t.status === 'active') {
+                        actions = '<span class="text-xs text-kenya-green dark:text-green-400 font-semibold"><i class="fa-solid fa-check-circle mr-1"></i>Active</span>';
+                    } else if (t.status === 'rejected') {
+                        actions = '<span class="text-xs text-red-400 font-medium"><i class="fa-solid fa-ban mr-1"></i>Rejected</span>';
+                    } else {
+                        actions = '<span class="text-xs text-slate-400 italic">Awaiting payment</span>';
+                    }
+
+                    html += '<tr>' +
+                        '<td><div class="font-semibold text-slate-800 dark:text-white">' + esc(t.fullName) + '</div><div class="text-xs text-slate-400">NCK/' + esc(t.nckNumber || '-') + '</div></td>' +
+                        '<td class="text-slate-500 font-mono">' + esc(t.nationalId || '-') + '</td>' +
+                        '<td class="text-slate-500 font-mono text-xs">NCK/' + esc(t.nckNumber || '-') + '</td>' +
+                        '<td class="text-slate-500">' + esc(t.county || '-') + '</td>' +
+                        '<td class="text-slate-500">' + esc(t.qualification || '-') + '</td>' +
+                        '<td class="text-slate-500 text-xs">' + esc(t.specialization || '-') + '</td>' +
+                        '<td class="text-slate-500 text-xs">' + esc(t.interviewSlotLabel || '-') + '</td>' +
+                        '<td><span class="badge ' + statusCls + '">' + statusLabel + '</span></td>' +
+                        '<td class="whitespace-nowrap">' + actions + '</td></tr>';
+                }
+                document.getElementById('adminTable').innerHTML = html;
+
+                // Event delegation
+                var tableBody = document.getElementById('adminTable');
+
+                tableBody.addEventListener('click', function(e) {
+                    var target = e.target.closest('[data-admin-shortlist]');
+                    if (!target) return;
+                    var id = target.getAttribute('data-admin-shortlist');
+                    var nurses = DB.nurses;
+                    for (var i = 0; i < nurses.length; i++) {
+                        if (nurses[i].id === id) {
+                            nurses[i].status = 'shortlisted';
+                            if (!nurses[i].tx) nurses[i].tx = [];
+                            nurses[i].tx.unshift({
+                                t: 'Shortlisted for Interview',
+                                amt: 0,
+                                dir: 'in',
+                                date: Date.now()
+                            });
+                            if (!nurses[i].notifications) nurses[i].notifications = [];
+                            nurses[i].notifications.push({
+                                icon: 'fa-check-to-slot',
+                                text: 'You have been shortlisted for the county nursing interview!',
+                                date: Date.now()
+                            });
+                            DB.nurses = nurses;
+                            toast(nurses[i].fullName + ' shortlisted for interview', 'success');
+                            renderAdmin();
+                            return;
+                        }
+                    }
+                });
+
+                tableBody.addEventListener('click', function(e) {
+                    var target = e.target.closest('[data-admin-reject]');
+                    if (!target) return;
+                    var id = target.getAttribute('data-admin-reject');
+                    var nurses = DB.nurses;
+                    for (var i = 0; i < nurses.length; i++) {
+                        if (nurses[i].id === id) {
+                            nurses[i].status = 'rejected';
+                            if (!nurses[i].notifications) nurses[i].notifications = [];
+                            nurses[i].notifications.push({
+                                icon: 'fa-xmark-circle',
+                                text: 'Application rejected by County Interview Panel.',
+                                date: Date.now()
+                            });
+                            DB.nurses = nurses;
+                            toast(nurses[i].fullName + ' rejected', 'error');
+                            renderAdmin();
+                            return;
+                        }
+                    }
+                });
+
+                tableBody.addEventListener('click', function(e) {
+                    var target = e.target.closest('[data-admin-interviewed]');
+                    if (!target) return;
+                    var id = target.getAttribute('data-admin-interviewed');
+                    var nurses = DB.nurses;
+                    for (var i = 0; i < nurses.length; i++) {
+                        if (nurses[i].id === id) {
+                            nurses[i].status = 'interviewed';
+                            if (!nurses[i].notifications) nurses[i].notifications = [];
+                            nurses[i].notifications.push({
+                                icon: 'fa-circle-check',
+                                text: 'Your interview has been completed. Awaiting final decision.',
+                                date: Date.now()
+                            });
+                            DB.nurses = nurses;
+                            toast('Interview marked completed for ' + nurses[i].fullName, 'success');
+                            renderAdmin();
+                            return;
+                        }
+                    }
+                });
+
+                tableBody.addEventListener('click', function(e) {
+                    var target = e.target.closest('[data-admin-activate]');
+                    if (!target) return;
+                    var id = target.getAttribute('data-admin-activate');
+                    var nurses = DB.nurses;
+                    for (var i = 0; i < nurses.length; i++) {
+                        if (nurses[i].id === id) {
+                            nurses[i].status = 'active';
+                            if (!nurses[i].notifications) nurses[i].notifications = [];
+                            nurses[i].notifications.push({
+                                icon: 'fa-rocket',
+                                text: 'Your nursing portal is now active! Welcome to the county team.',
+                                date: Date.now()
+                            });
+                            DB.nurses = nurses;
+                            toast('Portal activated for ' + nurses[i].fullName, 'success');
+                            renderAdmin();
+                            return;
+                        }
+                    }
+                });
+            };
+
+            /* ========== SEED SAMPLE DATA ========== */
+            document.getElementById('seedBtn').addEventListener('click', function() {
+                var samples = [
+                    ['Grace Muthoni Njoroge', '23456789', '0712345671', 'grace@nurse.ke', 'RN/23456', 'Diploma', 'Kenya Registered Community Health Nursing', 'Nairobi', 5, 'Employed'],
+                    ['Peter Ochieng Otieno', '34567890', '0723345672', 'peter@nurse.ke', 'RN/34567', 'Degree', 'Kenya Registered Psychiatric Nursing', 'Kisumu', 3, 'Employed'],
+                    ['Faith Adhiambo Owino', '45678901', '0113456734', 'faith@nurse.ke', 'EN/45678', 'Certificate', 'Kenya Registered Midwifery', 'Mombasa', 2, 'Unemployed'],
+                    ['Samuel Kiprop Rono', '56789012', '0756345675', 'samuel@nurse.ke', 'RN/56789', 'Diploma', 'Kenya Registered Critical Care Nursing', 'Uasin Gishu', 7, 'Employed'],
+                    ['Jane Wanjiku Kamau', '67890123', '0723456789', 'jane@nurse.ke', 'RN/67890', 'Degree', 'BSc. Nursing', 'Kiambu', 4, 'Employed'],
+                    ['Daniel Mwangi Kimani', '78901234', '0712345678', 'daniel@nurse.ke', 'RN/78901', 'Diploma', 'Kenya Registered Accident & Emergency Nursing', 'Nakuru', 6, 'Unemployed']
+                ];
+
+                var nurses = DB.nurses;
+                var baseDate = Date.now() - Math.floor(Math.random() * 86400000 * 5);
+
+                for (var i = 0; i < samples.length; i++) {
+                    var s = samples[i];
+                    var slotIndex = i % interviewSlots.length;
+                    var slot = interviewSlots[slotIndex];
+                    slot.taken = true;
+
+                    nurses.push({
+                        id: uid(),
+                        fullName: s[0],
+                        nationalId: s[1],
+                        phone: s[2],
+                        email: s[3],
+                        nckNumber: s[4],
+                        qualification: s[5],
+                        specialization: s[6],
+                        county: s[7],
+                        experience: s[8],
+                        empStatus: s[9],
+                        interviewSlotId: slot.id,
+                        interviewSlotLabel: slot.label,
+                        status: 'pending',
+                        feePaid: true,
+                        feeAmount: REGISTRATION_FEE,
+                        createdAt: baseDate - (i * 3600000),
+                        tx: [{
+                            t: 'Verification Fee KES ' + REGISTRATION_FEE,
+                            amt: REGISTRATION_FEE,
+                            dir: 'out',
+                            date: baseDate - (i * 3600000)
+                        }],
+                        notifications: [{
+                            icon: 'fa-clock',
+                            text: 'Payment received. Awaiting panel shortlist.',
+                            date: baseDate - (i * 3600000)
+                        }]
+                    });
+                }
+                DB.nurses = nurses;
+                toast('6 sample nurse applicants loaded with interview slots', 'success');
+                renderAdmin();
+            });
+
+            /* ========== BOOT ========== */
+            navigate('landing');
+            console.log('[County Nurse Interview Panel v1] Loaded. Fee: KES', REGISTRATION_FEE);
+        })();
+    </script>
+</body>
+
+</html>
