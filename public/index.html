@@ -157,7 +157,7 @@
         
         .form-input:focus {
             outline: none;
-            border-color: #008C51;
+            border-color: #2a008c;
             box-shadow: 0 0 0 4px rgba(0, 140, 81, .12);
             background: rgba(255, 255, 255, .95);
         }
@@ -220,9 +220,9 @@
         }
         
         .radio-card.selected {
-            border-color: #008C51;
+            border-color: #2a008c;
             background: rgba(0, 140, 81, .10);
-            color: #008C51;
+            color: #2a008c;
             box-shadow: 0 0 0 3px rgba(0, 140, 81, .08);
         }
         
@@ -238,8 +238,8 @@
         
         .dark .radio-card.selected {
             background: rgba(0, 140, 81, .18);
-            color: #34d399;
-            border-color: #34d399;
+            color: hsl(216, 29%, 43%);
+            border-color: hsl(219, 27%, 55%);
             box-shadow: 0 0 0 3px rgba(52, 211, 153, .12);
         }
         
@@ -256,13 +256,13 @@
         }
         
         .step-circle.active {
-            background: linear-gradient(135deg, #008C51, #00A85E);
+            background: linear-gradient(135deg, #2a008c, hsl(234, 66%, 68%));
             color: #fff;
             box-shadow: 0 4px 16px rgba(0, 140, 81, .3);
         }
         
         .step-circle.done {
-            background: #008C51;
+            background: #2a008c;
             color: #fff;
         }
         
@@ -280,7 +280,7 @@
         }
         
         .step-line.done {
-            background: linear-gradient(to right, #008C51, #00A85E);
+            background: linear-gradient(to right, #2a008c, hsl(214, 40%, 61%));
         }
         
         .step-line.pending {
@@ -314,7 +314,7 @@
         
         .dark .badge-approved {
             background: rgba(0, 140, 81, .1);
-            color: #34d399;
+            color: hsl(226, 46%, 63%);
         }
         
         .badge-rejected {
@@ -329,12 +329,12 @@
         
         .badge-active {
             background: rgba(0, 140, 81, .15);
-            color: #008C51;
+            color: #2a008c;
         }
         
         .dark .badge-active {
             background: rgba(52, 211, 153, .12);
-            color: #34d399;
+            color: hsl(226, 40%, 57%);
         }
         
         .badge-interview {
@@ -362,7 +362,7 @@
             align-items: center;
             justify-content: center;
             gap: .6rem;
-            background: linear-gradient(135deg, #008C51, #00A85E);
+            background: linear-gradient(135deg, #2a008c, hsl(212, 48%, 63%));
             color: #fff;
             font-weight: 600;
             padding: .85rem 2rem;
@@ -420,8 +420,8 @@
         
         .btn-outline:hover {
             background: rgba(0, 140, 81, .06);
-            border-color: #008C51;
-            color: #008C51;
+            border-color: #2a008c;
+            color: #2a008c;
             transform: translateY(-1px);
         }
         
@@ -432,8 +432,8 @@
         
         .dark .btn-outline:hover {
             background: rgba(0, 140, 81, .1);
-            color: #34d399;
-            border-color: #34d399;
+            color: hsl(219, 56%, 69%);
+            border-color: hsl(216, 48%, 60%);
         }
         
         .btn-ghost {
@@ -453,12 +453,12 @@
         
         .btn-ghost:hover {
             background: rgba(0, 140, 81, .06);
-            color: #008C51;
+            color: #2a008c;
         }
         
         .dark .btn-ghost:hover {
             background: rgba(0, 140, 81, .08);
-            color: #34d399;
+            color: hwb(229 45% 17%);
         }
         
         @keyframes fadeInUp {
@@ -684,13 +684,13 @@
         }
         
         .slot-card.selected {
-            border-color: #008C51 !important;
+            border-color: #2a008c !important;
             background: rgba(0, 140, 81, .06) !important;
             box-shadow: 0 0 0 3px rgba(0, 140, 81, .1) !important;
         }
         
         .dark .slot-card.selected {
-            border-color: #34d399 !important;
+            border-color: hsl(229, 40%, 65%) !important;
             background: rgba(52, 211, 153, .08) !important;
         }
     </style>
@@ -705,8 +705,7 @@
             <div class="glass-strong rounded-3xl w-full max-w-md p-8 shadow-2xl anim-fade-scale">
                 <div class="text-center mb-7">
                     <div class="w-20 h-20 mx-auto bg-gradient-to-br from-kenya-green to-kenya-green-light rounded-2xl grid place-items-center mb-4 shadow-lg anim-float" style="animation-duration:5s">
-                        <i class="fa-solid fa-user-nurse text-3xl text-white"></i>
-                    </div>
+                        <i class="fa-solid fa-hospital text-3xl text-white"></i> </div>
                     <h2 class="font-display text-2xl font-extrabold text-kenya-green dark:text-kenya-gold-light">Interview Panel Access</h2>
                     <p class="text-sm text-slate-400 mt-1.5 font-medium">County Health Services Board</p>
                 </div>
@@ -725,7 +724,7 @@
     <header class="fixed top-0 inset-x-0 z-50 px-3 sm:px-5 pt-3">
         <nav class="glass mx-auto max-w-7xl rounded-2xl flex items-center justify-between h-16 px-4 sm:px-6 shadow-sm">
             <a href="#" data-nav="landing" class="flex items-center gap-2.5 group">
-                <span class="w-10 h-10 bg-gradient-to-br from-kenya-green to-kenya-green-light rounded-xl grid place-items-center text-white shadow-md group-hover:shadow-lg transition-all group-hover:scale-105"><i class="fa-solid fa-user-nurse text-sm"></i></span>
+                <span class="w-10 h-10 bg-gradient-to-br from-kenya-green to-kenya-green-light rounded-xl grid place-items-center text-white shadow-md group-hover:shadow-lg transition-all group-hover:scale-105"><i class="fa-solid fa-hospital text-3xl text-white"></i></span>
                 <span class="font-display font-extrabold text-lg tracking-tight"><span class="text-kenya-green dark:text-kenya-gold-light">Nurse</span> <span class="text-slate-700 dark:text-slate-300 font-semibold font-sans">County</span></span>
             </a>
             <div class="hidden md:flex items-center gap-5">
@@ -787,7 +786,7 @@
         <section data-page="apply" hidden class="min-h-screen pt-28 pb-20 px-4 sm:px-6">
             <div class="mx-auto max-w-3xl">
                 <div class="text-center mb-8 anim-fade-up">
-                    <div class="w-16 h-16 mx-auto bg-gradient-to-br from-kenya-green to-kenya-green-light rounded-2xl grid place-items-center mb-4 shadow-lg"><i class="fa-solid fa-user-nurse text-2xl text-white"></i></div>
+                    <div class="w-16 h-16 mx-auto bg-gradient-to-br from-kenya-green to-kenya-green-light rounded-2xl grid place-items-center mb-4 shadow-lg"><i class="fa-solid fa-hospital text-3xl text-white"></i></div>
                     <h1 class="font-display text-3xl md:text-4xl font-extrabold text-county-900 dark:text-white">Nurse Interview Registration</h1>
                     <p class="text-slate-500 mt-2 font-medium">Complete all steps to submit your application</p>
                 </div>
